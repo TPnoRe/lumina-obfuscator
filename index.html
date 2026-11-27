@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lumina Obfuscator • Roblox Lua / Luau Protector</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">LUMINA</span>
+      <div>
+        <h1>Lumina Obfuscator</h1>
+        <p class="sub">Roblox Lua / Luau Protector • Edge Engine</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="badge" id="statusBadge">พร้อมใช้งาน</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-card">
+      <div class="preset-group">
+        <span class="label">ระดับการป้องกัน:</span>
+        <button class="preset-btn" data-preset="light" type="button">Light (เร็ว)</button>
+        <button class="preset-btn active" data-preset="medium" type="button">Medium (แนะนำ)</button>
+        <button class="preset-btn" data-preset="heavy" type="button">Heavy (สูงสุด)</button>
+      </div>
+
+      <div class="toggles-group">
+        <label class="toggle"><input type="checkbox" id="optString" checked /> <span>String Encryption</span></label>
+        <label class="toggle"><input type="checkbox" id="optProperty" /> <span>Property Encryption</span></label>
+        <label class="toggle"><input type="checkbox" id="optNumber" checked /> <span>MBA Numbers</span></label>
+        <label class="toggle"><input type="checkbox" id="optRename" checked /> <span>Rename Locals</span></label>
+        <label class="toggle"><input type="checkbox" id="optFlow" checked /> <span>Control Flow</span></label>
+        <label class="toggle"><input type="checkbox" id="optChunk" /> <span>Multi-Shard RC4</span></label>
+        <label class="toggle"><input type="checkbox" id="optAntiDump" /> <span>Anti-Hook / Guard</span></label>
+        <label class="toggle"><input type="checkbox" id="optWatermark" checked /> <span>Lumina Watermark</span></label>
+      </div>
+    </section>
+
+    <section class="editors">
+      <div class="pane">
+        <div class="pane-head">
+          <span>📥 Input (Lua / Luau)</span>
+          <div class="pane-actions">
+            <label class="btn-sm file-btn">
+              📂 อัปโหลดไฟล์
+              <input type="file" id="fileInput" accept=".lua,.luau,.txt" hidden />
+            </label>
+            <button class="btn-sm" id="sampleBtn" type="button">ตัวอย่างโค้ด</button>
+            <button class="btn-sm" id="clearBtn" type="button">ล้าง</button>
+          </div>
+        </div>
+        <textarea id="inputCode" spellcheck="false" placeholder="-- วางโค้ด Roblox Lua / Luau หรือลากไฟล์มาวางที่นี่..."></textarea>
+        <div class="pane-foot" id="inputStats">0 bytes • 0 บรรทัด</div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head">
+          <span>🛡️ Output (Protected by Lumina)</span>
+          <div class="pane-actions">
+            <button class="btn-sm" id="copyBtn" type="button" disabled>📋 คัดลอก</button>
+            <button class="btn-sm" id="downloadBtn" type="button" disabled>💾 ดาวน์โหลด .luau</button>
+          </div>
+        </div>
+        <textarea id="outputCode" readonly spellcheck="false" placeholder="ผลลัพธ์หลัง Obfuscate จะแสดงที่นี่..."></textarea>
+        <div class="pane-foot" id="outputStats">รอการประมวลผล</div>
+      </div>
+    </section>
+
+    <section class="action-bar">
+      <button class="btn-primary" id="obfuscateBtn" type="button">⚡ Obfuscate with Lumina</button>
+      <div class="msg" id="msgBox"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
