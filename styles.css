@@ -1,0 +1,98 @@
+:root {
+  --bg: #090d16;
+  --card: #0f1724;
+  --surf: #151f30;
+  --border: #223047;
+  --cyan: #38bdf8;
+  --accent: #e11d48;
+  --green: #10b981;
+  --text: #f1f5f9;
+  --sub: #8ea2bf;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(circle at 15% 0%, #101c31 0%, var(--bg) 55%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+  min-height: 100vh;
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(15, 23, 36, 0.85);
+  backdrop-filter: blur(8px);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  background: linear-gradient(135deg, var(--accent), #fb7185);
+  color: #fff; font-weight: 900; letter-spacing: 1px;
+  padding: 7px 12px; border-radius: 9px; font-size: 13px;
+}
+.brand h1 { font-size: 17px; font-weight: 800; }
+.sub { color: var(--sub); font-size: 12px; }
+.badge {
+  font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--cyan);
+}
+.container { max-width: 1360px; margin: 0 auto; padding: 18px 20px 32px; display: flex; flex-direction: column; gap: 14px; }
+.controls-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.preset-group, .toggles-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.label { font-size: 13px; color: var(--sub); font-weight: 600; margin-right: 4px; }
+.preset-btn {
+  background: var(--surf); color: var(--sub); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.preset-btn.active {
+  background: rgba(56, 189, 248, 0.16); border-color: var(--cyan); color: #fff;
+}
+.toggle {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px;
+  background: var(--surf); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; cursor: pointer;
+}
+.toggle input { accent-color: var(--cyan); cursor: pointer; }
+.editors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 900px) { .editors { grid-template-columns: 1fr; } }
+.pane {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.pane-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surf); border-bottom: 1px solid var(--border);
+  font-size: 13px; font-weight: 700;
+}
+.pane-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn-sm {
+  background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 7px;
+  padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.btn-sm:hover:not(:disabled) { border-color: var(--cyan); color: #fff; }
+.btn-sm:disabled { opacity: 0.45; cursor: not-allowed; }
+textarea {
+  width: 100%; height: 430px; background: #0a0f1a; color: #e2e8f0; border: none; outline: none;
+  padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.5; resize: vertical;
+}
+textarea.dragover { outline: 2px dashed var(--cyan); outline-offset: -4px; }
+.pane-foot {
+  padding: 8px 14px; border-top: 1px solid var(--border); background: var(--surf);
+  font-size: 11.5px; color: var(--sub);
+}
+.action-bar {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px;
+}
+.turnstile-host { min-height: 10px; }
+.btn-primary {
+  background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; border: none;
+  border-radius: 10px; padding: 13px 28px; font-size: 15px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
+}
+.btn-primary:hover:not(:disabled) { opacity: 0.92; }
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+.msg { font-size: 13px; min-height: 20px; text-align: center; }
+.msg.ok { color: var(--green); }
+.msg.err { color: #fb7185; }
